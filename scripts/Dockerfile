@@ -30,6 +30,4 @@ RUN apt-get update \
 
 FROM builder as build_image
 WORKDIR /builder
-ADD scripts/ /builder/
-
 CMD /bin/bash
