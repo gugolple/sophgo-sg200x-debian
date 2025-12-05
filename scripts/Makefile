@@ -206,7 +206,7 @@ $(BUILDDIR)/bootstrap-gpg-stamp:
 	@rm  $(BUILDDIR)/temp-keyring.gpg
 	@touch $@
 
-$(BUILDDIR)/bootstrap-stamp: $(BUILDDIR)/bootstrap $(BUILDDIR)/bootstrap-gpg-stamp
+$(BUILDDIR)/bootstrap-stamp: $(BUILDDIR)/bootstrap-gpg-stamp
 	@mmdebstrap -v --architectures=riscv64 --include="$(_PACKAGES)" sid "$(BUILDDIR)/bootstrap" "deb http://deb.debian.org/debian/ sid main" "deb https://sophgo.my-ho.st:8443/ debian sophgo"
 	@touch $@
 
